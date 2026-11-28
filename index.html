@@ -61,6 +61,23 @@
     <div class="story ps-10 space-y-4" id="story"></div>
   </section>
 
+  <!-- PHOTOS -->
+  <section id="tab-photos" class="tab-content">
+    <h2 class="font-display mb-4 text-center text-3xl text-gold2"><i class="fa-solid fa-images ms-2"></i>صورنا</h2>
+    <div class="mb-6 text-center">
+      <label for="photoInput" class="gold-btn inline-block cursor-pointer rounded-xl px-8 py-3 font-bold transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-gold/30">
+        <i class="fa-solid fa-plus ms-1"></i> ضيف صور
+      </label>
+      <input id="photoInput" type="file" accept="image/*" multiple class="sr-only">
+      <p class="mt-3 text-sm text-mute">الصور بتتحفظ على الجهاز اللي ضفتها منه بس.</p>
+    </div>
+    <div id="photosEmpty" class="rounded-2xl border border-dashed border-gold/50 px-6 py-12 text-center text-mute">
+      <i class="fa-regular fa-images mb-3 block text-5xl text-gold/70"></i>
+      لسه مفيش صور. اضغط "ضيف صور" واختار اللي بتحبها.
+    </div>
+    <div id="photosGrid" class="columns-2 gap-3 sm:columns-3"></div>
+  </section>
+
   <!-- TRAITS -->
   <section id="tab-traits" class="tab-content">
     <h2 class="font-display mb-6 text-center text-3xl text-gold2"><i class="fa-solid fa-heart ms-2"></i>اللي بنحبه فيك</h2>
@@ -77,10 +94,11 @@
 </main>
 
 <nav class="fixed inset-x-0 bottom-0 z-50 flex justify-center gap-1.5 border-t border-gold/35 bg-ink/90 p-2.5 backdrop-blur-md">
-  <button class="nav-btn active flex-1 max-w-[130px] rounded-xl py-2 text-sm text-mute" onclick="switchTab('home',this)"><i class="fa-solid fa-house block mb-0.5"></i>الرئيسية</button>
-  <button class="nav-btn flex-1 max-w-[130px] rounded-xl py-2 text-sm text-mute" onclick="switchTab('story',this)"><i class="fa-solid fa-timeline block mb-0.5"></i>حكايتنا</button>
-  <button class="nav-btn flex-1 max-w-[130px] rounded-xl py-2 text-sm text-mute" onclick="switchTab('traits',this)"><i class="fa-solid fa-star block mb-0.5"></i>صفاتك</button>
-  <button class="nav-btn flex-1 max-w-[130px] rounded-xl py-2 text-sm text-mute" onclick="switchTab('words',this)"><i class="fa-solid fa-feather-pointed block mb-0.5"></i>كلام</button>
+  <button class="nav-btn active flex-1 max-w-[130px] rounded-xl py-2 text-xs sm:text-sm text-mute" onclick="switchTab('home',this)"><i class="fa-solid fa-house block mb-0.5"></i>الرئيسية</button>
+  <button class="nav-btn flex-1 max-w-[130px] rounded-xl py-2 text-xs sm:text-sm text-mute" onclick="switchTab('story',this)"><i class="fa-solid fa-timeline block mb-0.5"></i>حكايتنا</button>
+  <button class="nav-btn flex-1 max-w-[130px] rounded-xl py-2 text-xs sm:text-sm text-mute" onclick="switchTab('photos',this)"><i class="fa-solid fa-images block mb-0.5"></i>الصور</button>
+  <button class="nav-btn flex-1 max-w-[130px] rounded-xl py-2 text-xs sm:text-sm text-mute" onclick="switchTab('traits',this)"><i class="fa-solid fa-star block mb-0.5"></i>صفاتك</button>
+  <button class="nav-btn flex-1 max-w-[130px] rounded-xl py-2 text-xs sm:text-sm text-mute" onclick="switchTab('words',this)"><i class="fa-solid fa-feather-pointed block mb-0.5"></i>كلام</button>
 </nav>
 </div>
 
@@ -129,6 +147,7 @@
 </script>
 <script src="./js/config.js"></script>
 <script src="./js/script.js"></script>
+<script src="./js/photos.js"></script>
 <script src="./js/love-game.js"></script>
 </body>
 </html>
