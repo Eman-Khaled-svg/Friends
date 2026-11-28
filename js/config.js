@@ -1,6 +1,6 @@
 // ===== SETTINGS (غيّر من هنا) =====
 const SITE_PASSWORD = "loveme";
-const BOY_NAME = "حبيبي"; // 👈 حط اسمه هنا
+const BOY_NAME = "سيف"; // 👈 حط اسمه هنا
 const MEET_DATE = new Date("2024-10-11T00:00:00"); // 11 أكتوبر 2024
 
 // الصفات: icon من Font Awesome (غيّر الاسم والوصف زي ما تحب)
