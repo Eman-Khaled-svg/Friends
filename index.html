@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ليك أنت</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/all.min.css">
+<link rel="stylesheet" href="./css/love-game.css">
+</head>
+<body class="font-body text-slate-100 min-h-screen pb-24 overflow-x-hidden">
+
+<!-- PASSWORD -->
+<div id="passwordScreen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 p-6 text-center bg-[radial-gradient(ellipse_at_50%_30%,#122050,#04060d_75%)]">
+  <i class="fa-solid fa-bolt glow gold-text text-8xl"></i>
+  <h1 class="font-display text-3xl text-gold2">الموقع دا ليك يا <span class="nm"></span></h1>
+  <p class="text-mute"><i class="fa-solid fa-lock ms-1"></i> اكتب كلمة السر عشان تدخل</p>
+  <input id="passInput" type="password" placeholder="كلمة السر" autocomplete="off"
+    class="w-[300px] max-w-[86vw] rounded-xl border-[1.5px] border-gold bg-white/5 px-4 py-3 text-center text-lg outline-none focus:ring-4 focus:ring-gold/30"
+    onkeydown="if(event.key==='Enter')checkPass()">
+  <button class="gold-btn rounded-xl px-9 py-3 text-lg font-bold transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-gold/30" onclick="checkPass()">
+    ادخل <i class="fa-solid fa-bolt ms-1"></i>
+  </button>
+  <div id="passError" class="hidden text-red-300">كلمة السر غلط، جرب تاني</div>
+</div>
+
+<div id="existingContent">
+<canvas id="petals" class="fixed inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+<div id="flash" class="fixed inset-0 pointer-events-none z-[2] opacity-0 transition-opacity duration-500 bg-[radial-gradient(circle_at_50%_30%,rgba(244,220,140,.25),transparent_60%)]"></div>
+
+<main class="relative z-[3] mx-auto max-w-3xl px-4 py-7">
+
+  <!-- HOME -->
+  <section id="tab-home" class="tab-content active">
+    <div class="text-center pt-8">
+      <h1 class="font-display gold-text text-4xl sm:text-6xl leading-snug">
+        <i class="fa-solid fa-bolt"></i> يا <span class="nm"></span><br>إنت قوي وأنا فخور بيك
+      </h1>
+      <p class="mt-3 font-display text-xl text-gold2"><i class="fa-solid fa-location-dot ms-1"></i> ابن سوهاج الجدع، أصل الرجولة والشهامة</p>
+      <p class="mx-auto mt-4 max-w-xl text-lg leading-loose text-mute">مهما كان اليوم تقيل، إنت أقوى منه. وأنا دايمًا في ضهرك يا صاحبي، وبصدّق فيك أكتر ما أنت متخيل.</p>
+
+      <div class="mx-auto mt-9 max-w-xl rounded-3xl border border-gold bg-navy2/45 p-6 shadow-[0_0_40px_rgba(212,175,55,.12)]">
+        <small id="sinceLabel" class="mb-4 block text-gold2"></small>
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div><b id="cD" class="block font-display text-3xl sm:text-5xl text-gold2 tabular-nums">0</b><span class="text-sm text-mute">يوم</span></div>
+          <div class="border-s border-gold/30"><b id="cH" class="block font-display text-3xl sm:text-5xl text-gold2 tabular-nums">0</b><span class="text-sm text-mute">ساعة</span></div>
+          <div class="border-s border-gold/30"><b id="cM" class="block font-display text-3xl sm:text-5xl text-gold2 tabular-nums">0</b><span class="text-sm text-mute">دقيقة</span></div>
+          <div class="border-s border-gold/30"><b id="cS" class="block font-display text-3xl sm:text-5xl text-gold2 tabular-nums">0</b><span class="text-sm text-mute">ثانية</span></div>
+        </div>
+        <div id="annivLine" class="mt-5 border-t border-gold/30 pt-4 font-display text-lg leading-loose text-gold2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="tab-story" class="tab-content">
+    <h2 class="font-display mb-6 text-center text-3xl text-gold2"><i class="fa-solid fa-timeline ms-2"></i>حكايتنا</h2>
+    <div class="story ps-10 space-y-4" id="story"></div>
+  </section>
+
+  <!-- TRAITS -->
+  <section id="tab-traits" class="tab-content">
+    <h2 class="font-display mb-6 text-center text-3xl text-gold2"><i class="fa-solid fa-heart ms-2"></i>اللي بنحبه فيك</h2>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2" id="traits"></div>
+  </section>
+
+  <!-- WORDS -->
+  <section id="tab-words" class="tab-content">
+    <h2 class="font-display mb-6 text-center text-3xl text-gold2"><i class="fa-solid fa-feather-pointed ms-2"></i>كلام من القلب</h2>
+    <div class="space-y-3" id="words"></div>
+    <p class="font-display mt-6 text-center text-2xl leading-loose text-gold2">"إنت مش بس بتعدي العاصفة… إنت اللي بتعمل البرق فيها." <i class="fa-solid fa-bolt"></i></p>
+  </section>
+
+</main>
+
+<nav class="fixed inset-x-0 bottom-0 z-50 flex justify-center gap-1.5 border-t border-gold/35 bg-ink/90 p-2.5 backdrop-blur-md">
+  <button class="nav-btn active flex-1 max-w-[130px] rounded-xl py-2 text-sm text-mute" onclick="switchTab('home',this)"><i class="fa-solid fa-house block mb-0.5"></i>الرئيسية</button>
+  <button class="nav-btn flex-1 max-w-[130px] rounded-xl py-2 text-sm text-mute" onclick="switchTab('story',this)"><i class="fa-solid fa-timeline block mb-0.5"></i>حكايتنا</button>
+  <button class="nav-btn flex-1 max-w-[130px] rounded-xl py-2 text-sm text-mute" onclick="switchTab('traits',this)"><i class="fa-solid fa-star block mb-0.5"></i>صفاتك</button>
+  <button class="nav-btn flex-1 max-w-[130px] rounded-xl py-2 text-sm text-mute" onclick="switchTab('words',this)"><i class="fa-solid fa-feather-pointed block mb-0.5"></i>كلام</button>
+</nav>
+</div>
+
+<section class="love-game" id="loveGame" hidden aria-label="لعبة بتحبني">
+  <main class="game-card">
+    <p class="eyebrow">سؤال صغير من دب كبير 🐻</p>
+    <h1>بتحبني؟</h1>
+
+    <div class="bear-scene">
+      <div class="bear-art" id="bear" role="img" aria-label="دب مستني الإجابة">
+        <span class="bear-ear bear-ear-left"><span></span></span>
+        <span class="bear-ear bear-ear-right"><span></span></span>
+        <span class="bear-arm bear-arm-left"></span>
+        <span class="bear-arm bear-arm-right"></span>
+        <span class="bear-foot bear-foot-left"></span>
+        <span class="bear-foot bear-foot-right"></span>
+        <span class="bear-body"></span>
+        <span class="bear-head">
+          <span class="bear-eye bear-eye-left"></span>
+          <span class="bear-eye bear-eye-right"></span>
+          <span class="bear-blush bear-blush-left"></span>
+          <span class="bear-blush bear-blush-right"></span>
+          <span class="bear-muzzle">
+            <span class="bear-nose"></span>
+            <span class="bear-mouth"></span>
+          </span>
+        </span>
+      </div>
+    </div>
+
+    <p class="message" id="message" aria-live="polite">اختار إجابتك وخلي الدب يعرف! 💕</p>
+    <div class="answer-area" id="answerArea">
+      <button class="answer-button yes-button" id="yesButton" type="button">أيوة بحبك 💖</button>
+      <button class="answer-button no-button" id="noButton" type="button">لأ 🙈</button>
+    </div>
+    <p class="hint">خلي بالك… الدب مستني إجابتك 👀</p>
+  </main>
+</section>
+<script>
+    tailwind.config = {
+  theme: { extend: {
+    colors: { ink:'#04060d', navy:'#0a1330', navy2:'#122050', gold:'#d4af37', gold2:'#f4dc8c', mute:'#9aa5c4' },
+    fontFamily: { display:['"Reem Kufi"','Tajawal','sans-serif'], body:['Tajawal','sans-serif'] }
+  } }
+}
+</script>
+<script src="./js/config.js"></script>
+<script src="./js/script.js"></script>
+<script src="./js/love-game.js"></script>
+</body>
+</html>

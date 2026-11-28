@@ -1,0 +1,88 @@
+body {
+    background: radial-gradient(ellipse at 50% -10%, #122050 0%, #0a1330 40%, #04060d 100%) fixed
+}
+
+.gold-text {
+    background: linear-gradient(120deg, #f4dc8c, #d4af37 60%, #fff6d6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
+
+.gold-btn {
+    background: linear-gradient(135deg, #f4dc8c, #d4af37);
+    color: #04060d
+}
+
+.glow {
+    filter: drop-shadow(0 0 16px rgba(212, 175, 55, .8));
+    animation: pulse 2.4s ease-in-out infinite
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: .9
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 1;
+        filter: drop-shadow(0 0 30px rgba(244, 220, 140, 1))
+    }
+}
+
+.tab-content {
+    display: none
+}
+
+.tab-content.active {
+    display: block;
+    animation: enter .5s ease
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.story {
+    position: relative
+}
+
+.story::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 15px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(#d4af37, rgba(212, 175, 55, .15))
+}
+
+.nav-btn.active {
+    background: linear-gradient(135deg, #f4dc8c, #d4af37);
+    color: #04060d;
+    font-weight: 700
+}
+
+:focus-visible {
+    outline: 3px solid #f4dc8c;
+    outline-offset: 2px
+}
+
+@media (prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important
+    }
+}
